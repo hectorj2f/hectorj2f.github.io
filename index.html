@@ -71,7 +71,7 @@ h1{font-size:clamp(44px,6.2vw,84px);line-height:.92;font-weight:800;letter-spaci
 .dot{width:8px;height:8px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 0 #f0a35e99}
 @media(prefers-reduced-motion:no-preference){.dot{animation:ping 2.4s ease-out infinite}}
 @keyframes ping{70%{box-shadow:0 0 0 9px #f0a35e00}100%{box-shadow:0 0 0 0 #f0a35e00}}
-.now b{font-size:22px;line-height:1.2;font-weight:700;display:block;margin-top:auto}
+.now b{font-size:clamp(17px,1.5vw,19px);line-height:1.25;font-weight:700;display:block;margin-top:auto}
 .now a{color:#fff;font-weight:650}
 /* numbers */
 .num{justify-content:space-between}
@@ -174,7 +174,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding
   <div>
    <h1>Héctor Fernández</h1>
    <p class="role">Principal Software Engineer at Chainguard</p>
-   <p class="pitch">Twenty years building distributed systems, from cloud research to Kubernetes platforms and software supply chain security. Long-time Sigstore contributor. Born in Asturias.</p>
+   <p class="pitch">Twenty years building distributed systems, from cloud research to Kubernetes platforms and software supply chain security. Since late 2023 I've been building AI-driven automation that finds and patches vulnerabilities at scale. Long-time Sigstore contributor. Born in Asturias.</p>
   </div>
   <div class="cta">
    <a class="btn dark" href="https://www.linkedin.com/in/hector2fernandez/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/></svg>LinkedIn</a>
@@ -190,7 +190,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding
 
  <section class="t now" style="--i:2">
   <p class="k"><i class="dot" aria-hidden="true"></i>Now</p>
-  <b>Patching open source before upstream does, at <a href="https://www.chainguard.dev">Chainguard</a>.</b>
+  <b>Building the AI automation behind <a href="https://www.chainguard.dev">Chainguard</a>'s security factories, from vulnerability detection to patching.</b>
  </section>
 
  <section class="t num" style="--i:3">
@@ -347,7 +347,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const jobs=[
- ['2022 — now','Principal Software Engineer','Chainguard','https://www.chainguard.dev','Supply chain security: rebuilding open source and fixing vulnerabilities, including ones with no upstream patch.'],
+ ['2022 — now','Principal Software Engineer','Chainguard','https://www.chainguard.dev','Since late 2023, building the automation behind Chainguard\u2019s security factories: from vulnerability detection to AI-driven patching, including fixes for vulnerabilities with no upstream patch.'],
  ['2021 — 2022','Technical Lead','VMware','https://www.vmware.com','Software supply chain security upstream: Sigstore cosign and policy-controller.'],
  ['2017 — 2021','Senior, then Staff Engineer','Mesosphere / D2iQ','https://d2iq.com','Kubernetes team, from Kubernetes on DC/OS to D2iQ’s Kubernetes platform. Proposed pluggable gRPC cloud providers for Cluster Autoscaler.'],
  ['2017','Principal Software Engineer','Red Hat','https://www.redhat.com','Platform team for openshift.io: reliability and performance of its core services.'],
