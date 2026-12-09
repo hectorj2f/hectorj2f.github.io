@@ -4,375 +4,402 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Héctor Fernández</title>
-<meta name="description" content="Héctor Fernández — Principal Software Engineer at Chainguard. Distributed systems, Kubernetes and software supply chain security. PhD (INRIA), born in Oviedo, Asturias.">
+<meta name="description" content="Héctor Fernández — Principal Software Engineer at Chainguard. Distributed systems, Kubernetes and software supply chain security.">
 <meta property="og:title" content="Héctor Fernández">
-<meta property="og:description" content="Principal Software Engineer at Chainguard. Two decades of distributed systems, from cloud research to Kubernetes and supply chain security.">
+<meta property="og:description" content="Principal Software Engineer at Chainguard. Twenty years of distributed systems, from cloud research to Kubernetes and supply chain security.">
 <meta property="og:image" content="images/hector.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=Newsreader:ital,opsz,wght@1,6..72,400..500&display=swap" rel="stylesheet">
 <style>
-/* VOICE: warm, first-person, an engineer who still likes to "learn and have fun".
-   IDEA: a travel poster of Asturias, where the story starts, signed by its engineer.
-   PICTURE: layered Picos de Europa, Cantabrian sea, a hórreo on the cliff, sun rising; portrait set into the coast.
-   COLOUR and TYPE: Cantabrian teal, mountain moss, sunrise orange on white; Archivo expanded for the name, Source Serif 4 for reading.
-   LAYOUT: name across the top, scene full width, then a single reading column with hanging years and side notes. */
+/* VOICE: a senior engineer's portfolio, confident and compact; every tile one fact, nothing filler.
+   IDEA: a bento box: a career laid out as a set of tiles, the way a product page lays out features.
+   PICTURE: the tiles themselves; a nested-clusters drawing on Kubeception, a route map Oviedo → Rennes → Amsterdam → Barcelona.
+   COLOUR and TYPE: cool paper ground, white tiles, one Cantabrian-teal tile, one graphite tile, one sunrise tile; Schibsted Grotesk throughout, Newsreader italic for article titles.
+   LAYOUT: 4-column grid up to 1240px, 2 columns under 900px, 1 under 560px. */
 :root{color-scheme:light dark;
- --bg:light-dark(#ffffff,#0b1b20);--fog:light-dark(#edf4f3,#11262c);--ink:light-dark(#10232a,#e6efee);
- --muted:light-dark(#4b5f66,#9fb4b9);--sea:light-dark(#0b4f5c,#7cc6d1);--sea-deep:light-dark(#0b4f5c,#0a3640);
- --moss:light-dark(#4d7b43,#6f9f62);--sun:light-dark(#e2772c,#f29a55);--line:light-dark(#d5e2e0,#21404a);
- --sky1:light-dark(#fbe3c8,#1b2f45);--sky2:light-dark(#f7f1e6,#2a3e52);--peak:light-dark(#7d97a3,#3c5868);
- --peak-sh:light-dark(#5f7b88,#2b4352);--snow:light-dark(#ffffff,#c9d7de);--hill:light-dark(#6e9a5f,#2f5338);
- --cliff:light-dark(#3e6236,#1e3a26);--water:light-dark(#2b7f8e,#173f4c)}
+ --bg:light-dark(#eef1f2,#0b0e10);--tile:light-dark(rgba(255,255,255,.74),rgba(20,24,28,.74));--ink:light-dark(#16191d,#eceeee);
+ --muted:light-dark(#5b646b,#9aa5ab);--faint:light-dark(#8a949a,#6d797f);--line:light-dark(#e2e6e9,#252b30);
+ --teal:#0d5c63;--teal-ink:#e3f3f1;--teal-hi:#7fd6cf;--graph:light-dark(#1b1f24,#20262b);--sun:#f0a35e;--sun-ink:#2a1606;
+ --chip:light-dark(rgba(236,241,242,.85),rgba(34,42,47,.85))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Source Serif 4",Georgia,serif;overflow-x:clip}
-h1,h2,h3,nav,.sans,button,input{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
-a{color:var(--sea);text-underline-offset:3px;text-decoration-thickness:1px}
-a:hover{text-decoration-thickness:2px}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:4px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
-.band{padding:clamp(40px,6vw,88px) 0}
-.band.fog{background:var(--fog)}
-/* top bar */
-header{background:var(--bg);border-bottom:1px solid var(--line);z-index:10}
-@media(min-width:900px){header{position:sticky;top:0}}
-.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-block:12px}
-.mark{font:800 18px/1 Archivo,sans-serif;font-stretch:112%;color:var(--ink);text-decoration:none}
-nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding:0;list-style:none;font-size:15px}
-nav a{color:var(--ink);text-decoration:none;display:inline-block;padding:10px 0}
-nav a:hover{color:var(--sea);text-decoration:underline}
-/* hero */
-.hero{padding-top:clamp(28px,4vw,56px)}
-h1{font-weight:850;font-stretch:118%;font-size:clamp(44px,9.4vw,132px);line-height:.95;letter-spacing:-.02em;margin:0;text-wrap:balance}
-.role{font:500 clamp(18px,2.1vw,24px)/1.35 Archivo,sans-serif;margin:14px 0 0;max-width:42ch;color:var(--muted)}
-.scene{position:relative;margin-top:clamp(20px,3vw,36px);height:clamp(230px,34vw,430px)}
-.scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.sunrise{animation:rise 2.4s cubic-bezier(.2,.7,.2,1) both}
-@keyframes rise{from{transform:translateY(70px)}to{transform:none}}
-@media(prefers-reduced-motion:reduce){.sunrise{animation:none}html{scroll-behavior:auto}}
-.portrait{position:absolute;right:max(5vw,16px);bottom:-64px;width:clamp(120px,15vw,176px);height:auto;aspect-ratio:1;border-radius:50%;border:6px solid var(--bg);object-fit:cover;background:var(--fog)}
-.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px clamp(24px,5vw,72px);padding-top:clamp(84px,9vw,104px);padding-bottom:clamp(40px,6vw,72px)}
-.intro p{margin:0 0 1em;max-width:62ch}
-.facts{margin:0;display:grid;gap:14px;align-content:start;font-size:15px}
-.facts div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding-top:10px}
-.facts dt{font:600 14px/1.5 Archivo,sans-serif;color:var(--muted)}
-.facts dd{margin:0}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--sea);font:600 15px Archivo,sans-serif;text-decoration:none;color:var(--sea)}
-.btn.solid{background:var(--sea-deep);border-color:var(--sea-deep);color:#fff}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);position:relative;isolation:isolate;color:var(--ink);font:16px/1.55 "Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--teal-hi);outline-offset:3px;border-radius:8px}
+/* background: photo of Redes Natural Park, Asturias (Moises Muniz, Unsplash License) + soft colour washes + dot pattern.
+ */
+.bg,.bg::before,.bg::after{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.bg{background:url(images/asturias.jpg) center 70%/cover no-repeat;opacity:.6}
+.bg::before{content:"";background:
+ radial-gradient(42vw 38vw at 6% 4%,rgba(0,102,204,.30),transparent 70%),
+ radial-gradient(38vw 34vw at 96% 10%,rgba(240,163,94,.34),transparent 70%),
+ radial-gradient(40vw 36vw at 80% 92%,rgba(13,92,99,.30),transparent 70%),
+ radial-gradient(36vw 32vw at 14% 88%,rgba(95,148,82,.30),transparent 70%),
+ radial-gradient(30vw 26vw at 50% 50%,rgba(255,199,44,.14),transparent 70%)}
+.bg::after{content:"";background-image:radial-gradient(rgba(22,25,29,.16) 1px,transparent 1.4px);background-size:22px 22px;
+ -webkit-mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.35) 65%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.35) 65%,transparent 100%)}
+:root[data-theme=dark] .bg{opacity:.34;filter:saturate(.85) brightness(.75)}
+:root[data-theme=dark] .bg::after{background-image:radial-gradient(rgba(255,255,255,.10) 1px,transparent 1.4px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bg{opacity:.34;filter:saturate(.85) brightness(.75)}:root:not([data-theme=light]) .bg::after{background-image:radial-gradient(rgba(255,255,255,.10) 1px,transparent 1.4px)}}
+.page{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,32px) max(3vw,12px) 40px}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(150px,auto);gap:12px}
+.t{background:var(--tile);-webkit-backdrop-filter:blur(14px) saturate(1.25);backdrop-filter:blur(14px) saturate(1.25);border:1px solid light-dark(rgba(255,255,255,.7),rgba(255,255,255,.06));box-shadow:0 1px 2px rgba(16,24,32,.04),0 8px 24px rgba(16,24,32,.06);border-radius:24px;padding:clamp(20px,2.2vw,28px);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.w2{grid-column:span 2}.w3{grid-column:span 3}.w4{grid-column:span 4}.h2{grid-row:span 2}
+.k{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.t h2{font-size:22px;line-height:1.2;font-weight:700;margin:0 0 6px;letter-spacing:-.01em}
+.t p{margin:0}
+.muted{color:var(--muted)}
+/* intro */
+.intro{justify-content:space-between;gap:24px}
+h1{font-size:clamp(44px,6.2vw,84px);line-height:.92;font-weight:800;letter-spacing:-.04em;margin:0;text-wrap:balance}
+.role{font-size:clamp(17px,1.6vw,20px);font-weight:600;margin:14px 0 0}
+.pitch{color:var(--muted);max-width:44ch;margin-top:8px}
+.cta{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font-weight:650;font-size:15px;text-decoration:none;background:var(--chip);color:var(--ink)}
 .btn svg{width:18px;height:18px;fill:currentColor}
-/* sections */
-h2{font-weight:800;font-stretch:110%;font-size:clamp(32px,4.4vw,50px);line-height:1.05;margin:0 0 .5em;text-wrap:balance}
-h3{font-size:20px;line-height:1.3;margin:0}
-.lede{font-size:19px;max-width:62ch;margin:0 0 32px}
-.now{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.posts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.posts li{background:var(--bg);border-left:4px solid var(--sun);padding:16px 18px}
-.posts a{font:700 18px/1.3 Archivo,sans-serif;color:var(--ink)}
-.posts p{margin:6px 0 0;font-size:15px;color:var(--muted)}
-.when{font:500 14px Archivo,sans-serif;color:var(--muted);white-space:nowrap}
-/* timeline */
-.tl{list-style:none;margin:0;padding:0;position:relative}
-.tl li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:24px;padding:22px 0;border-top:1px solid var(--line)}
-.tl .yr{font:700 17px/1.4 Archivo,sans-serif;color:var(--sea);white-space:nowrap}
-.tl .org{font:500 16px Archivo,sans-serif;color:var(--muted);margin:2px 0 8px}
-.tl p{margin:0;max-width:66ch}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding:0;list-style:none}
-.tags li{display:block;border:0;padding:2px 10px;border-radius:999px;background:var(--fog);font:500 13px/1.6 Archivo,sans-serif;color:var(--ink)}
-.band.fog .tags li{background:var(--bg)}
-.chapter{font:700 15px Archivo,sans-serif;color:var(--moss);margin:36px 0 4px}
-/* two-col lists */
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px clamp(24px,4vw,56px)}
-.plain{list-style:none;margin:0;padding:0}
-.plain li{padding:12px 0;border-top:1px solid var(--line)}
-.plain b{font-family:Archivo,sans-serif;font-weight:650}
-.note{color:var(--muted);font-size:15px}
-/* publications */
-.pubtools{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:20px}
-.pubtools input{font-size:16px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:min(100%,360px)}
-.pubtools span{font:500 14px Archivo,sans-serif;color:var(--muted)}
-.pubyear{display:grid;grid-template-columns:5em minmax(0,1fr);gap:20px;border-top:1px solid var(--line);padding:14px 0}
-.pubyear h3{font-size:22px;color:var(--sea)}
-.pubyear ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.pubyear li{max-width:78ch}
-.pubyear .t{font-weight:650}
-.pubyear .v{font-style:italic;color:var(--muted)}
-.empty{color:var(--muted);padding:16px 0}
-/* outdoors + contact */
-.hobbies{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;list-style:none;margin:24px 0 0;padding:0}
-.hobbies li{background:var(--bg);padding:18px 16px;display:grid;gap:8px;font:600 16px Archivo,sans-serif}
-.hobbies svg{width:34px;height:34px;stroke:var(--sea);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.contact{background:var(--sea-deep);color:#fff}
-.contact a{color:#fff}
-.contact .btn{border-color:#ffffffaa;color:#fff}
-.contact .btn.solid{background:#fff;color:#0b4f5c;border-color:#fff}
-.contact p{max-width:58ch;font-size:19px}
-footer{background:var(--sea-deep);color:#ffffffc0;font:14px Archivo,sans-serif;padding:0 0 32px}
-footer .wrap{border-top:1px solid #ffffff33;padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
-@media(max-width:820px){.intro,.now{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){
- body{font-size:16px}
- .tl li{grid-template-columns:minmax(0,1fr);gap:4px}
- .pubyear{grid-template-columns:minmax(0,1fr);gap:6px}
- .portrait{bottom:-52px}
- .intro{padding-top:72px}
+.btn.dark{background:var(--ink);color:var(--tile)}
+.btn:hover{filter:brightness(.95)}
+/* photo */
+.photo{padding:0}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block;min-height:300px}
+.photo span{position:absolute;left:14px;bottom:14px;background:#000000a6;color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;backdrop-filter:blur(6px)}
+/* now */
+.now{background:rgba(13,92,99,.92);color:var(--teal-ink)}
+.now .k{color:#a9d8d3}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 0 #f0a35e99}
+@media(prefers-reduced-motion:no-preference){.dot{animation:ping 2.4s ease-out infinite}}
+@keyframes ping{70%{box-shadow:0 0 0 9px #f0a35e00}100%{box-shadow:0 0 0 0 #f0a35e00}}
+.now b{font-size:22px;line-height:1.2;font-weight:700;display:block;margin-top:auto}
+.now a{color:#fff;font-weight:650}
+/* numbers */
+.num{justify-content:space-between}
+.big{font-size:clamp(48px,5vw,64px);line-height:.9;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.num p{color:var(--muted);font-size:15px}
+/* articles */
+.art{text-decoration:none;transition:transform .25s ease}
+.art:hover{transform:translateY(-3px)}
+.art .ttl{font:italic 500 clamp(22px,2vw,26px)/1.15 Newsreader,Georgia,serif;margin:0 0 10px;text-wrap:balance}
+.art .meta{margin-top:auto;padding-top:14px;font-size:13px;font-weight:600;color:var(--faint);display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between}
+.art .go{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--chip);flex:none}
+.art .go svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+.feat{background:light-dark(rgba(27,31,36,.92),rgba(32,38,43,.92));color:#eef1f2}
+.feat .k,.feat .meta{color:#9fb0b6}
+.feat .go{background:#ffffff1a}
+.feat .ttl{font-size:clamp(28px,2.8vw,36px);max-width:15ch}
+.feat.art .desc{color:#c3ced2;max-width:40ch;font-size:16px}
+.feat svg.nest{position:absolute;right:-18px;bottom:-18px;width:min(46%,260px);height:auto;opacity:.9}
+.art .desc{color:var(--muted);font-size:15px}
+/* map */
+.map svg{width:100%;height:auto;flex:1;max-height:220px}
+.map text{font:600 12px "Schibsted Grotesk",sans-serif;fill:var(--ink)}
+.map .yr{font-weight:500;fill:var(--faint);font-size:11px}
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:auto 0 0;padding:14px 0 0}
+.chips li{font-size:13.5px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--chip)}
+.chips li span{color:var(--muted);font-weight:500}
+/* open source groups */
+.groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.grp{background:var(--chip);border-radius:18px;padding:18px}
+.gh{font-weight:700;font-size:16px;margin:0 0 8px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px}
+.gh span{font-size:12.5px;font-weight:600;color:var(--faint)}
+.gn{font-size:40px;line-height:1;font-weight:800;letter-spacing:-.03em;margin:4px 0 10px;color:light-dark(#0d5c63,#7fd6cf)}
+.gn small{font-size:13px;font-weight:600;letter-spacing:0;color:var(--muted);margin-left:6px}
+.grp ul{list-style:none;margin:0;padding:0}
+.grp li{padding:9px 0;border-top:1px solid light-dark(#dfe5e5,#2a3238);font-weight:650;font-size:15px}
+.grp li a{text-decoration-thickness:1px;text-underline-offset:3px}
+.grp li span{display:block;font-weight:400;font-size:13.5px;color:var(--muted);line-height:1.45;margin-top:2px}
+.earlier{margin:16px 0 0;font-size:14.5px;color:var(--muted);max-width:100ch}
+.earlier b{color:var(--ink);font-weight:650}
+.earlier a{color:inherit}
+/* career */
+.eras{display:flex;height:40px;border-radius:12px;overflow:hidden;margin:4px 0 18px;font-size:13px;font-weight:650}
+.eras div{display:flex;align-items:center;padding:0 12px;white-space:nowrap;overflow:hidden}
+.e1{background:var(--chip)}.e2{background:var(--teal);color:#fff}.e3{background:var(--sun);color:var(--sun-ink)}
+.jobs{list-style:none;margin:0;padding:0;columns:2 340px;column-gap:32px}
+.jobs li{break-inside:avoid;display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.jobs .y{font-size:13px;font-weight:600;color:var(--faint);padding-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.jobs b{font-weight:700;display:block;line-height:1.3}
+.jobs b a{text-decoration:none}.jobs b a:hover{text-decoration:underline}
+.jobs small{display:block;color:var(--muted);font-size:14px;line-height:1.45;margin-top:3px}
+/* lists */
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.rows li span:last-child{color:var(--faint);font-size:13px;font-weight:600;white-space:nowrap}
+.rows em{display:block;font-style:normal;color:var(--muted);font-size:13.5px}
+/* research */
+.research details{margin-top:auto}
+summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--chip);font-weight:650;font-size:15px;margin-top:16px}
+summary::-webkit-details-marker{display:none}
+details[open] summary{background:var(--ink);color:var(--tile)}
+.pubbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 6px}
+.pubbar input{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:min(100%,340px)}
+.pubbar span{font-size:13px;color:var(--faint);font-weight:600}
+.pubs{list-style:none;margin:0;padding:0;columns:2 380px;column-gap:32px}
+.pubs li{break-inside:avoid;padding:10px 0;border-top:1px solid var(--line)}
+.pubs b{font-weight:650;display:block;line-height:1.35}
+.pubs small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.pubs i{font-style:normal;color:var(--teal);font-weight:600}
+:root .pubs i{color:light-dark(#0d5c63,#7fd6cf)}
+/* contact */
+.hello{background:rgba(240,163,94,.93);color:var(--sun-ink);flex-direction:row;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px}
+.hello h2{font-size:clamp(32px,4vw,52px);line-height:1;font-weight:800;letter-spacing:-.03em;margin:0 0 8px}
+.hello p{max-width:48ch;font-size:16.5px}
+.hello .btn{background:#ffffff8c;color:var(--sun-ink)}
+.hello .btn.dark{background:var(--sun-ink);color:#fff}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:20px 8px 0;font-size:13px;color:var(--faint)}
+@media(max-width:899px){
+ .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .w3,.w4{grid-column:span 2}
+ .groups{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .intro{grid-column:span 2}
+}
+@media(max-width:559px){
+ .bento{grid-template-columns:minmax(0,1fr)}
+ .w2,.w3,.w4,.intro{grid-column:auto}.h2{grid-row:auto}
+ .photo img{min-height:0;aspect-ratio:1}
+ .feat svg.nest{display:none}
+ .jobs li{grid-template-columns:minmax(0,1fr);gap:2px}
+ .groups{grid-template-columns:minmax(0,1fr)}
 }
 </style>
 </head>
 <body>
-<header>
- <div class="wrap bar">
-  <a class="mark" href="#top">Héctor Fernández</a>
-  <nav aria-label="Sections"><ul>
-   <li><a href="#now">Now</a></li><li><a href="#career">Career</a></li><li><a href="#open-source">Open source</a></li>
-   <li><a href="#research">Research</a></li><li><a href="#publications">Publications</a></li><li><a href="#talks">Talks</a></li><li><a href="#contact">Contact</a></li>
-  </ul></nav>
- </div>
-</header>
+<div class="bg" aria-hidden="true"></div>
+<div class="page">
+<main class="bento">
 
-<main id="top">
-<section class="hero">
- <div class="wrap">
-  <h1>Héctor Fernández</h1>
-  <p class="role">Principal Software Engineer at Chainguard. Distributed systems, Kubernetes and software supply chain security.</p>
- </div>
- <div class="scene">
-  <svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of Asturias at sunrise: the Picos de Europa, green hills, a hórreo on a cliff and the Cantabrian sea">
-   <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky2)"/><stop offset="1" style="stop-color:var(--sky1)"/></linearGradient>
-    <radialGradient id="glow"><stop offset="0" style="stop-color:var(--sun);stop-opacity:.45"/><stop offset="1" style="stop-color:var(--sun);stop-opacity:0"/></radialGradient>
-   </defs>
-   <rect width="1200" height="400" fill="url(#sky)"/>
-   <g class="sunrise"><circle cx="610" cy="215" r="150" fill="url(#glow)"/><circle cx="610" cy="215" r="62" style="fill:var(--sun)"/></g>
-   <path d="M0 262 L90 196 L150 226 L240 142 L300 192 L362 118 L432 200 L520 150 L600 212 L680 162 L760 232 L840 178 L930 242 L1010 172 L1100 222 L1200 184 V400 H0Z" style="fill:var(--peak)"/>
-   <path d="M240 142 L300 192 L262 226Z M362 118 L432 200 L384 214Z M520 150 L600 212 L548 222Z M680 162 L760 232 L702 236Z M1010 172 L1100 222 L1036 238Z" style="fill:var(--peak-sh)"/>
-   <path d="M240 142 L258 157 L246 160 L236 166 L226 154Z M362 118 L382 141 L368 140 L356 148 L346 134Z M520 150 L538 164 L524 166 L510 158Z M1010 172 L1028 186 L1012 188 L998 182Z" style="fill:var(--snow)"/>
-   <path d="M0 304 C150 252 262 292 382 266 C520 236 640 302 780 276 C900 256 1050 302 1200 272 V400 H0Z" style="fill:var(--hill)"/>
-   <rect y="322" width="1200" height="78" style="fill:var(--water)"/>
-   <g style="fill:var(--sun)" opacity=".75"><rect x="570" y="332" width="80" height="3" rx="1.5"/><rect x="582" y="344" width="56" height="3" rx="1.5"/><rect x="592" y="356" width="36" height="3" rx="1.5"/><rect x="600" y="368" width="20" height="3" rx="1.5"/></g>
-   <g style="fill:var(--snow)" opacity=".5"><rect x="420" y="340" width="60" height="2" rx="1"/><rect x="760" y="358" width="90" height="2" rx="1"/><rect x="1040" y="350" width="70" height="2" rx="1"/><rect x="300" y="372" width="50" height="2" rx="1"/></g>
-   <path d="M0 316 C70 296 150 300 214 322 C236 330 246 352 262 400 H0Z" style="fill:var(--cliff)"/>
-   <g style="fill:var(--ink)" transform="translate(112 262)">
-    <path d="M-28 22 L0 4 L28 22Z"/><rect x="-22" y="22" width="44" height="18"/>
-    <rect x="-18" y="40" width="5" height="14"/><rect x="13" y="40" width="5" height="14"/><rect x="-2.5" y="40" width="5" height="14"/>
-    <rect x="-21" y="38" width="11" height="3"/><rect x="10" y="38" width="11" height="3"/>
-   </g>
-   <g fill="none" style="stroke:var(--ink)" stroke-width="2.2" stroke-linecap="round"><path d="M800 120 q9 -8 18 0 q9 -8 18 0"/><path d="M852 96 q7 -6 14 0 q7 -6 14 0"/></g>
+ <section class="t intro w2 h2" style="--i:0">
+  <div>
+   <h1>Héctor Fernández</h1>
+   <p class="role">Principal Software Engineer at Chainguard</p>
+   <p class="pitch">Twenty years building distributed systems, from cloud research to Kubernetes platforms and software supply chain security. Long-time Sigstore contributor. Born in Asturias.</p>
+  </div>
+  <div class="cta">
+   <a class="btn dark" href="https://www.linkedin.com/in/hector2fernandez/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/></svg>LinkedIn</a>
+   <a class="btn" href="https://github.com/hectorj2f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+   <a class="btn" href="https://x.com/hectorj2f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.32l4.37 5.78zm-1.08 16.2h1.7L7.4 4.72H5.57z"/></svg>X</a>
+  </div>
+ </section>
+
+ <figure class="t photo h2" style="--i:1;margin:0">
+  <img src="images/hector.jpg" alt="Portrait of Héctor Fernández" width="360" height="360">
+  <span>Oviedo, Asturias</span>
+ </figure>
+
+ <section class="t now" style="--i:2">
+  <p class="k"><i class="dot" aria-hidden="true"></i>Now</p>
+  <b>Patching open source before upstream does, at <a href="https://www.chainguard.dev">Chainguard</a>.</b>
+ </section>
+
+ <section class="t num" style="--i:3">
+  <p class="k">Publications</p>
+  <span class="big">20</span>
+  <p>Papers and a PhD on distributed workflows and cloud autoscaling.</p>
+ </section>
+
+ <a class="t art feat w2 h2" style="--i:4" href="https://kubernetes.io/blog/2017/01/how-we-run-kubernetes-in-kubernetes-kubeception/">
+  <p class="k">Featured · Kubernetes blog</p>
+  <p class="ttl">How we run Kubernetes in Kubernetes, aka Kubeception</p>
+  <p class="desc">How Giant Swarm ran its customers' Kubernetes clusters on top of Kubernetes itself. Written with Puja Abbassi.</p>
+  <svg class="nest" viewBox="0 0 240 240" aria-hidden="true">
+   <rect x="10" y="10" width="220" height="220" rx="34" fill="none" stroke="#7fd6cf" stroke-width="2"/>
+   <rect x="46" y="46" width="148" height="148" rx="26" fill="none" stroke="#7fd6cf" stroke-width="2" opacity=".75"/>
+   <rect x="82" y="82" width="76" height="76" rx="18" fill="#0d5c63" stroke="#7fd6cf" stroke-width="2"/>
+   <g fill="#f0a35e"><circle cx="106" cy="106" r="6"/><circle cx="134" cy="106" r="6"/><circle cx="106" cy="134" r="6"/><circle cx="134" cy="134" r="6"/></g>
+   <g fill="#7fd6cf" opacity=".6"><circle cx="64" cy="28" r="4"/><circle cx="120" cy="28" r="4"/><circle cx="176" cy="28" r="4"/><circle cx="28" cy="120" r="4"/><circle cx="212" cy="120" r="4"/></g>
   </svg>
-  <img class="portrait" src="images/hector.jpg" alt="Portrait of Héctor Fernández" width="176" height="176">
- </div>
- <div class="wrap intro">
-  <dl class="facts">
-   <div><dt>Now</dt><dd>Principal Software Engineer, <a href="https://www.chainguard.dev">Chainguard</a></dd></div>
-   <div><dt>Before</dt><dd>VMware, D2iQ (Mesosphere), Red Hat, Giant Swarm, ElasticBox, Software AG</dd></div>
-   <div><dt>Research</dt><dd>PhD at INRIA / Université de Rennes 1, postdoc at Vrije Universiteit Amsterdam</dd></div>
-   <div><dt>From</dt><dd>Oviedo, Asturias. Based in Barcelona.</dd></div>
-  </dl>
-  <div>
-   <p>I was born in Oviedo, the capital of Asturias, a corner of northern Spain people rightly call a natural paradise. I studied Computer Engineering and a Master in Web Engineering at the University of Oviedo while building e-government platforms at Software AG.</p>
-   <p>In 2009 I swapped industry for research: a PhD at INRIA in France, then postdocs at the Vrije Universiteit Amsterdam working on autoscaling and green software. Teaching wasn't my calling, though. I wanted to build things, so I moved back to industry, first with a Silicon Valley startup, then through the container and Kubernetes years at Giant Swarm, Red Hat, Mesosphere/D2iQ and VMware.</p>
-   <p>Today I work on software supply chain security at Chainguard. The motto hasn't changed since my first homepage: learn and have fun.</p>
-   <div class="links">
-    <a class="btn solid" href="https://www.linkedin.com/in/hector2fernandez/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/></svg>LinkedIn</a>
-    <a class="btn" href="https://github.com/hectorj2f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
-    <a class="btn" href="#contact">Get in touch</a>
+  <div class="meta" style="max-width:55%"><span>Jan 2017</span></div>
+ </a>
+
+ <a class="t art" style="--i:5" href="https://www.giantswarm.io/blog/grpc-engine-to-boost-coreos-fleet-scalability-and-performance">
+  <p class="k">Giant Swarm blog</p>
+  <p class="ttl">Adding a gRPC engine to CoreOS fleet</p>
+  <p class="desc">Pushing fleet past a few thousand units. The work was merged upstream.</p>
+  <div class="meta"><span>Oct 2016</span><span class="go"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6"/></svg></span></div>
+ </a>
+
+ <section class="t map" style="--i:6">
+  <p class="k">The route so far</p>
+  <svg viewBox="0 0 250 200" role="img" aria-label="Map of the places Héctor has lived and worked: Oviedo, Rennes, Amsterdam and Barcelona">
+   <path d="M18 150 L76 83 L168 24 L130 176" fill="none" stroke="var(--faint)" stroke-width="1.5" stroke-dasharray="3 5"/>
+   <circle cx="18" cy="150" r="7" fill="#f0a35e"/><circle cx="76" cy="83" r="5" fill="var(--ink)"/><circle cx="168" cy="24" r="5" fill="var(--ink)"/><circle cx="130" cy="176" r="5" fill="#0d5c63"/>
+   <text x="30" y="154">Oviedo</text><text x="30" y="167" class="yr">home</text>
+   <text x="86" y="93">Rennes</text><text x="86" y="106" class="yr">PhD, INRIA</text>
+   <text x="178" y="28">Amsterdam</text><text x="178" y="41" class="yr">VU</text>
+   <text x="120" y="180" text-anchor="end">Barcelona</text>
+  </svg>
+ </section>
+
+ <a class="t art" style="--i:7" href="https://www.chainguard.dev/unchained/this-shit-is-hard-building-forkstore">
+  <p class="k">Chainguard blog</p>
+  <p class="ttl">This Shit is Hard: Building forkstore</p>
+  <p class="desc">Public CVE fixes and embargoed patches on the same packages, kept apart.</p>
+  <div class="meta"><span>Sep 2026</span><span class="go"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6"/></svg></span></div>
+ </a>
+
+ <a class="t art" style="--i:8" href="https://www.chainguard.dev/unchained/this-shit-is-hard-patching-a-vulnerability-that-has-no-fix">
+  <p class="k">Chainguard blog</p>
+  <p class="ttl">Patching a vulnerability that has no fix</p>
+  <p class="desc">Building, testing and backporting fixes for zero-days.</p>
+  <div class="meta"><span>Aug 2026</span><span class="go"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6"/></svg></span></div>
+ </a>
+
+ <section class="t w4" style="--i:9" id="open-source">
+  <p class="k">Open source</p>
+  <h2>Contributions upstream</h2>
+  <p class="muted" style="max-width:70ch">Most of what I build lives in the open. Commit counts come from each project's public git history.</p>
+  <div class="groups">
+   <div class="grp">
+    <p class="gh">Sigstore <span>2021 — 2024</span></p>
+    <p class="gn">340+<small>commits</small></p>
+    <ul>
+     <li><a href="https://github.com/sigstore/policy-controller">policy-controller</a><span>216 commits. The Kubernetes admission controller that only admits signed, verified images.</span></li>
+     <li><a href="https://github.com/sigstore/cosign">cosign</a><span>RFC 3161 timestamping for blob and attestation signing, custom Rego policy messages.</span></li>
+     <li>Fulcio, Rekor, scaffolding, docs<span>CA backends, probers and documentation.</span></li>
+    </ul>
    </div>
-  </div>
- </div>
-</section>
-
-<section class="band fog" id="now">
- <div class="wrap now">
-  <div>
-   <h2>Now: keeping open source patched</h2>
-   <p class="lede">At Chainguard I work on the systems that rebuild open source from source and keep it free of known vulnerabilities, including the hard cases where upstream hasn't shipped a fix yet.</p>
-   <p>Lately that means producing and verifying patches for vulnerabilities with no upstream fix (feasibility checks, regression tests and exploit tests that must fail against the patched build), and designing the storage layer that keeps embargoed fixes apart from public ones until they can ship.</p>
-  </div>
-  <div>
-   <h3 class="sans" style="margin-bottom:14px">Recent writing</h3>
-   <ul class="posts">
-    <li><a href="https://www.chainguard.dev/unchained/this-shit-is-hard-building-forkstore">This Shit is Hard: Building forkstore</a><p>How we keep public CVE fixes and embargoed patches on the same packages without leaking either. <span class="when">Sep 2026</span></p></li>
-    <li><a href="https://www.chainguard.dev/unchained/this-shit-is-hard-patching-a-vulnerability-that-has-no-fix">This Shit is Hard: Patching a vulnerability that has no fix</a><p>Building, testing and backporting fixes for zero-days before upstream does. <span class="when">Aug 2026</span></p></li>
-   </ul>
-   <p class="note" style="margin-top:12px">More on my <a href="https://www.chainguard.dev/unchained/author/hector-fernandez">Chainguard author page</a>.</p>
-  </div>
- </div>
-</section>
-
-<section class="band" id="career">
- <div class="wrap">
-  <h2>Twenty years, two careers</h2>
-  <p class="lede">Industry, then research, then industry again. Each step taught me something the next one needed.</p>
-  <ol class="tl" id="timeline"></ol>
- </div>
-</section>
-
-<section class="band fog" id="open-source">
- <div class="wrap">
-  <h2>Open source</h2>
-  <p class="lede">Most of what I've built lives in the open. A few contributions I'm fond of:</p>
-  <ul class="plain cols" id="oss"></ul>
- </div>
-</section>
-
-<section class="band" id="research">
- <div class="wrap">
-  <h2>Research years</h2>
-  <div class="cols">
-   <div>
-    <p style="margin-top:0">During my Master I realised I loved research: improving technology, reading and writing papers, building prototypes. I started at the MDE-OOTLab group in Oviedo (model-driven engineering and business process modelling), then did my PhD in the Myriads team at INRIA on decentralised workflow execution, using a chemistry-inspired, rule-based programming model to coordinate services.</p>
-    <p>At the Vrije Universiteit Amsterdam I designed and built the autoscaling system for the ConPaaS cloud platform (performance forecasting, cost-aware and QoS-aware scaling decisions across heterogeneous clouds), and later joined the Software and Services group to work on energy-aware software.</p>
-    <ul class="tags" aria-label="Research interests"><li>Elastic cloud provisioning</li><li>Autoscaling</li><li>Green software</li><li>Workflow scheduling</li><li>Service composition</li><li>Chemical computing</li><li>Peer-to-peer systems</li><li>BPM and MDE</li></ul>
+   <div class="grp">
+    <p class="gh">Kubernetes <span>2019 — 2023</span></p>
+    <ul>
+     <li><a href="https://github.com/kubernetes/autoscaler/blob/master/cluster-autoscaler/proposals/plugable-provider-grpc.md">Cluster Autoscaler</a><span>Authored the proposal for pluggable cloud providers over gRPC, so providers can live outside the autoscaler's code.</span></li>
+     <li><a href="https://github.com/knative/pkg">Knative pkg</a><span>Defaulting controller options for all kinds of webhooks.</span></li>
+    </ul>
    </div>
-   <div>
-    <h3 class="sans" style="margin-bottom:8px">Projects</h3>
-    <ul class="plain" id="projects"></ul>
-    <h3 class="sans" style="margin:28px 0 8px">Reviewing</h3>
-    <ul class="plain">
-     <li><b>Editorial board</b>, International Journal of Interactive Multimedia and Artificial Intelligence</li>
-     <li><b>Journal reviewer</b> for Elsevier: Science of Computer Programming, Computers in Human Behavior, and special issues of JPDC and the Journal of Systems and Software</li>
-     <li><b>External reviewer</b> for ICWS 2011 and 2012, EuroSys 2013, ICSE 2014, WICSA 2014</li>
+   <div class="grp">
+    <p class="gh">Helm charts <span>2019 — 2024</span></p>
+    <ul>
+     <li><a href="https://github.com/prometheus-community/helm-charts/tree/main/charts/prometheus-adapter">prometheus-adapter</a><span>Listed maintainer of the Prometheus community chart. Upgraded it to v0.8.3.</span></li>
+     <li><a href="https://github.com/sigstore/helm-charts">Sigstore charts</a><span>56 commits. Listed maintainer of the policy-controller chart.</span></li>
+     <li>Helm stable charts<span>Maintainer of the Velero, Elasticsearch, Fluent Bit and Fluentd charts, with fixes to elasticsearch-exporter and fluent-bit.</span></li>
+    </ul>
+   </div>
+   <div class="grp">
+    <p class="gh">Wolfi <span>2023 — now</span></p>
+    <p class="gn">330+<small>commits</small></p>
+    <ul>
+     <li><a href="https://github.com/wolfi-dev/os">Wolfi OS</a><span>Package builds and CVE remediation in the Linux undistro behind Chainguard's images.</span></li>
+     <li><a href="https://github.com/chainguard-dev/melange">melange</a><span>Patch pipeline flags, pombump dependency trees, subpackage fixes.</span></li>
     </ul>
    </div>
   </div>
- </div>
-</section>
+  <p class="earlier"><b>Earlier, 2013 — 2017:</b> a gRPC engine for <a href="https://github.com/coreos/fleet/pull/1426">CoreOS fleet</a> (merged upstream), fixes to rkt, the ConPaaS autoscaler, Apache CloudStack docs, and Docker packaging for cpustat and Netdata.</p>
+ </section>
 
-<section class="band fog" id="publications">
- <div class="wrap">
-  <h2>Publications</h2>
-  <div class="pubtools">
-   <label class="sans" for="q" style="font-weight:600">Search</label>
-   <input id="q" type="search" placeholder="Title, venue or co-author" autocomplete="off">
-   <span id="count" aria-live="polite"></span>
+ <section class="t w4" style="--i:10" id="career">
+  <p class="k">Career</p>
+  <h2>Industry, research, industry again</h2>
+  <div class="eras" aria-hidden="true">
+   <div class="e1" style="flex:4">Software AG</div><div class="e2" style="flex:5">Research</div><div class="e3" style="flex:12">Cloud native industry</div>
   </div>
-  <div id="pubs"></div>
-  <p class="note">Posters: Decentralising Scientific Workflows with HOCL (SC'13); ConPaaS: an Integrated Runtime Environment for Elastic Cloud Applications (HPDC'13); Chemical Programming of Autonomic Service Platforms (Grand Colloque STIC'12).</p>
- </div>
-</section>
+  <ol class="jobs" id="jobs"></ol>
+ </section>
 
-<section class="band" id="talks">
- <div class="wrap cols">
+ <section class="t research w3" style="--i:11" id="research">
+  <p class="k">Research</p>
+  <h2>PhD at INRIA, postdoc at VU Amsterdam</h2>
+  <p class="muted" style="max-width:70ch">At INRIA's Myriads team I worked on decentralised workflow execution using a chemistry-inspired programming model. At VU Amsterdam I built the autoscaling system of the ConPaaS cloud platform, then moved to energy-aware software. I also served on a journal editorial board and reviewed for ICWS, EuroSys, ICSE and WICSA.</p>
+  <details>
+   <summary>Browse all 20 publications</summary>
+   <div class="pubbar"><input id="q" type="search" placeholder="Search title, venue or co-author" aria-label="Search publications" autocomplete="off"><span id="count" aria-live="polite"></span></div>
+   <ul class="pubs" id="pubs"></ul>
+  </details>
+ </section>
+
+ <section class="t" style="--i:12">
+  <p class="k">Projects</p>
+  <ul class="rows">
+   <li><span>Green Software</span><span>2013</span></li>
+   <li><span>Contrail</span><span>2012</span></li>
+   <li><span>S-Cube</span><span>2008</span></li>
+   <li><span>AutoChem</span><span>2008</span></li>
+  </ul>
+ </section>
+
+ <section class="t w2" style="--i:13" id="talks">
+  <p class="k">Talks</p>
+  <ul class="rows" id="talks-list"></ul>
+ </section>
+
+
+ <section class="t w2" style="--i:14">
+  <p class="k">Off the keyboard</p>
+  <h2>Mountains and sea</h2>
+  <p class="muted">Asturias taught me to love both. You'll find me surfing, skiing, cycling, watching football, or with a good book.</p>
+  <ul class="chips"><li>Surfing</li><li>Skiing</li><li>Cycling</li><li>Football</li><li>Reading</li></ul>
+ </section>
+ <section class="t hello w4" style="--i:15" id="contact">
   <div>
-   <h2>Talks</h2>
-   <p style="margin-top:0">I like discussing tech with other folks, whether the room is small or big.</p>
-   <ul class="plain" id="talklist"></ul>
+   <h2>Let's talk</h2>
+   <p>Supply chain security, Kubernetes, distributed systems, or the best cider in Asturias. LinkedIn is the quickest way to reach me.</p>
   </div>
-  <div>
-   <h2>Off the keyboard</h2>
-   <p style="margin-top:0">Asturias taught me to love the mountains and the sea equally.</p>
-   <ul class="hobbies">
-    <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 22c4 0 4-3 8-3s4 3 8 3 4-3 8-3"/><path d="M3 27c4 0 4-3 8-3s4 3 8 3 4-3 8-3"/><path d="M8 16C10 8 18 4 26 5c-3 4-9 9-18 11z"/></svg>Surfing</li>
-    <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26 16 6l12 20z"/><path d="M11 17l5 3 5-3"/></svg>Skiing</li>
-    <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="8" cy="21" r="5"/><circle cx="24" cy="21" r="5"/><path d="M8 21l5-9h8l3 9M13 12l3 9 5-9M11 9h4"/></svg>Cycling</li>
-    <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M16 10l5 4-2 6h-6l-2-6z"/></svg>Football</li>
-    <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9c-3-2-7-3-11-2v17c4-1 8 0 11 2 3-2 7-3 11-2V7c-4-1-8 0-11 2zM16 9v17"/></svg>A good book</li>
-   </ul>
-  </div>
- </div>
-</section>
-
-<section class="band contact" id="contact">
- <div class="wrap">
-  <h2>Say hello</h2>
-  <p>Want to talk about supply chain security, Kubernetes or distributed systems, or just swap Asturias travel tips? The quickest way to reach me is LinkedIn.</p>
-  <div class="links">
-   <a class="btn solid" href="https://www.linkedin.com/in/hector2fernandez/">Message me on LinkedIn</a>
-   <a class="btn" href="https://github.com/hectorj2f">github.com/hectorj2f</a>
-   <a class="btn" href="https://x.com/hectorj2f">@hectorj2f on X</a>
+  <div class="cta">
+   <a class="btn dark" href="https://www.linkedin.com/in/hector2fernandez/">Message me on LinkedIn</a>
    <a class="btn" href="mailto:hectorj@gmail.com">hectorj@gmail.com</a>
   </div>
- </div>
-</section>
+ </section>
 </main>
-<footer><div class="wrap"><span>© <span id="yr">2026</span> Héctor Fernández</span><span>Learn and have fun.</span></div></footer>
+<footer><span>© <span id="yr">2026</span> Héctor Fernández</span><span>Background: Redes Natural Park, Asturias. Photo by <a href="https://unsplash.com/@lovephotos9">Moises Muniz</a> on <a href="https://unsplash.com/photos/a-view-of-the-mountains-from-a-high-point-of-view-adbWyToVsyc">Unsplash</a></span><span>Learn and have fun.</span></footer>
+</div>
 
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const jobs=[
- {ch:'Industry, again'},
- {y:'2022 – now',r:'Principal Software Engineer',o:'Chainguard',u:'https://www.chainguard.dev',d:'Software supply chain security: rebuilding open source from source, and producing and verifying fixes for vulnerabilities, including those with no upstream patch.',t:['Supply chain security','Vulnerability remediation']},
- {y:'2021 – 2022',r:'Technical Lead',o:'VMware',u:'https://www.vmware.com',d:'',t:[]},
- {y:'2017 – 2021',r:'Senior, then Staff Engineer, Kubernetes',o:'Mesosphere / D2iQ',u:'https://d2iq.com',d:'Remote engineer on the Kubernetes team, from Kubernetes on DC/OS to D2iQ’s Kubernetes platform.',t:['Kubernetes','DC/OS']},
- {y:'2017',r:'Principal Software Engineer',o:'Red Hat',u:'https://www.redhat.com',d:'Platform team for openshift.io: glued its components together, kept it operable and reliable on OpenShift clusters, and benchmarked core services to find bottlenecks.',t:['OpenShift','Performance','Reliability']},
- {y:'2015 – 2017',r:'Senior Infrastructure Engineer',o:'Giant Swarm',u:'https://www.giantswarm.io',d:'Core maintainer of a microservice infrastructure: stability, performance and scale, plus integrations with Calico, Flocker and Weave. Spoke at CoreOS Fest and Docker meetups.',t:['Microservices','CoreOS fleet','Networking']},
- {y:'2014 – 2015',r:'Senior Cloud Engineer',o:'ElasticBox',u:'',d:'Full-stack engineer on a cloud-agnostic DevOps platform in Silicon Valley: Docker integration, cross-cloud storage and tagging, a Twisted to Tornado migration, and vSphere autoscaling.',t:['Docker','Python','Multi-cloud']},
- {ch:'Research'},
- {y:'2012 – 2014',r:'Postdoctoral researcher',o:'Vrije Universiteit Amsterdam',u:'https://vu.nl',d:'Designed and built the ConPaaS autoscaling system: performance forecasting, cost-aware decisions and multiple QoS levels across heterogeneous clouds. Then green software in the Software and Services group.',t:['Autoscaling','ConPaaS','Green IT']},
- {y:'2009 – 2012',r:'PhD candidate',o:'INRIA, Myriads team / Université de Rennes 1',u:'https://www.inria.fr',d:'Thesis on flexible service coordination based on the chemical metaphor: decentralised workflow execution on grids and clouds.',t:['Workflows','Chemical computing','Distributed systems']},
- {ch:'Where it started'},
- {y:'2006 – 2009',r:'Engineer, openFWPA',o:'Software AG Spain',u:'',d:'Selected to design and build the J2EE back-end modules of openFWPA, the open source framework behind most e-government applications of the Government of Asturias.',t:['Java EE','Open source','E-government']},
- {y:'2005 – 2006',r:'Developer',o:'Software AG Spain',u:'',d:'Scalable SOA and J2EE applications for public administration.',t:['Java','SOA']}
+ ['2022 — now','Principal Software Engineer','Chainguard','https://www.chainguard.dev','Supply chain security: rebuilding open source and fixing vulnerabilities, including ones with no upstream patch.'],
+ ['2021 — 2022','Technical Lead','VMware','https://www.vmware.com','Software supply chain security upstream: Sigstore cosign and policy-controller.'],
+ ['2017 — 2021','Senior, then Staff Engineer','Mesosphere / D2iQ','https://d2iq.com','Kubernetes team, from Kubernetes on DC/OS to D2iQ’s Kubernetes platform. Proposed pluggable gRPC cloud providers for Cluster Autoscaler.'],
+ ['2017','Principal Software Engineer','Red Hat','https://www.redhat.com','Platform team for openshift.io: reliability and performance of its core services.'],
+ ['2015 — 2017','Senior Infrastructure Engineer','Giant Swarm','https://www.giantswarm.io','Core maintainer of a microservice and Kubernetes infrastructure.'],
+ ['2014 — 2015','Senior Cloud Engineer','ElasticBox','','Cloud-agnostic DevOps platform: Docker integration, multi-cloud features, vSphere autoscaling.'],
+ ['2012 — 2014','Postdoctoral Researcher','Vrije Universiteit Amsterdam','https://vu.nl','Designed and built the ConPaaS autoscaling system.'],
+ ['2009 — 2012','PhD Researcher','INRIA · Université de Rennes 1','https://www.inria.fr','Decentralised workflow execution using the chemical metaphor.'],
+ ['2005 — 2009','Developer, then Engineer','Software AG Spain','','J2EE back end of openFWPA, the framework behind Asturias’ e-government apps.']
 ];
-document.getElementById('timeline').innerHTML=jobs.map(j=>j.ch?`<li style="display:block;border:0;padding:0"><p class="chapter">${esc(j.ch)}</p></li>`:
- `<li><span class="yr">${esc(j.y)}</span><div><h3>${esc(j.r)}</h3><p class="org">${j.u?`<a href="${esc(j.u)}">${esc(j.o)}</a>`:esc(j.o)}</p>${j.d?`<p>${esc(j.d)}</p>`:''}${j.t.length?`<ul class="tags">${j.t.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}</div></li>`).join('');
-
-const oss=[
- ['ConPaaS','Wrote and later refactored the autoscaling modules of this open source cloud platform.'],
- ['CoreOS fleet','Performance improvements and fixes to the distributed init system; talk on scaling fleet clusters with gRPC.'],
- ['rkt','Bug fixes and improvements to the CoreOS container runtime.'],
- ['Giant Swarm tooling','Helped open-source the stack used to run a microservice infrastructure.'],
- ['Apache CloudStack','Documentation for resource tagging.'],
- ['Uber cpustat and Netdata','Docker packaging so both monitoring tools run in containers.']
-];
-document.getElementById('oss').innerHTML=oss.map(([n,d])=>`<li><b>${esc(n)}</b><br>${esc(d)}</li>`).join('');
-
-const projects=[
- ['MRA Cluster Green Software','2013 – 2014','R&D on green software with Amsterdam-area universities and industry.'],
- ['Contrail','2012 – 2013','EU project: an open source system for cloud federations.'],
- ['S-Cube','2008 – 2012','EU Network of Excellence on software services and systems.'],
- ['AutoChem','2008 – 2011','Chemical computing to program grids and embedded systems.'],
- ['openFWPA','2006 – 2009','Open source J2EE framework for Asturian e-government.']
-];
-document.getElementById('projects').innerHTML=projects.map(([n,y,d])=>`<li><b>${esc(n)}</b> <span class="when">${esc(y)}</span><br>${esc(d)}</li>`).join('');
+document.getElementById('jobs').innerHTML=jobs.map(([y,r,o,u,d])=>`<li><span class="y">${esc(y)}</span><div><b>${esc(r)} · ${u?`<a href="${esc(u)}">${esc(o)}</a>`:esc(o)}</b>${d?`<small>${esc(d)}</small>`:''}</div></li>`).join('');
 
 const talks=[
- ['CoreOS Fest 2016','Scaling fleet clusters with gRPC'],
- ['OpenWebinars 2016','Microservice schedulers: Kubernetes, Docker Swarm and others'],
- ['Distributed Matters 2015, Barcelona','Monitoring a microservices infrastructure'],
- ['Microservices Madrid meetup 2015','Monitoring a microservice infrastructure'],
- ['Docker Madrid meetup 2015','Docker networking'],
- ['OpenWebinars 2015','Introduction to Docker'],
- ['Academic, 2010 – 2013','ICWS, ICSOC, eScience, CLOSER, ICSE (PESOS), RenPar, Contrail Summer School, UCLouvain Cloud Computing Day, ConPaaS workshop']
+ ['Scaling fleet clusters with gRPC','CoreOS Fest','2016'],
+ ['Microservice schedulers: Kubernetes, Docker Swarm and others','OpenWebinars','2016'],
+ ['Monitoring a microservices infrastructure','Distributed Matters, Barcelona','2015'],
+ ['Docker networking','Docker Madrid meetup','2015'],
+ ['Introduction to Docker','OpenWebinars','2015']
 ];
-document.getElementById('talklist').innerHTML=talks.map(([w,t])=>`<li><b>${esc(t)}</b><br><span class="note">${esc(w)}</span></li>`).join('');
+document.getElementById('talks-list').innerHTML=talks.map(([t,w,y])=>`<li><span>${esc(t)}<em>${esc(w)}</em></span><span>${esc(y)}</span></li>`).join('');
 
 const pubs=[
- [2014,'Robust Performance Control for Web Applications in the Cloud','H. Fernández, C. Stratan, G. Pierre','CLOSER 2014, Barcelona'],
+ [2014,'Robust Performance Control for Web Applications in the Cloud','H. Fernández, C. Stratan, G. Pierre','CLOSER 2014'],
  [2014,'Autoscaling in Heterogeneous Cloud Infrastructures','H. Fernández, G. Pierre, T. Kielmann','IEEE IC2E 2014'],
  [2013,'A Chemistry-Inspired Workflow Management System for Decentralizing Workflow Execution','H. Fernández, C. Tedeschi','IEEE Transactions on Services Computing'],
- [2013,'Decentralised Multiple Workflow Scheduling via a Chemically Coordinated Shared Space','H. Fernández, M. Obrovac, C. Tedeschi','DAIS 2013, Italy'],
+ [2013,'Decentralised Multiple Workflow Scheduling via a Chemically Coordinated Shared Space','H. Fernández, M. Obrovac, C. Tedeschi','DAIS 2013'],
  [2013,'Rule-Driven Service Coordination Middleware for Scientific Applications','H. Fernández, C. Tedeschi, T. Priol','Future Generation Computer Systems'],
  [2012,'Flexible Coordination based on the Chemical Metaphor for Service Infrastructures','H. Fernández','PhD thesis, Université de Rennes 1'],
- [2012,'Simulating awareness in global software engineering: a comparative analysis of Scrum and Agile Service Networks','D. A. Tamburri, I. S. Razo-Zapata, H. Fernández, C. Tedeschi','ICSE 2012 (PESOS workshop)'],
- [2011,'Exécution décentralisée de workflow par composition moléculaire','H. Fernández','RenPar’20, Saint-Malo'],
- [2011,'A Chemistry-Inspired Workflow Management System for Scientific Applications in Clouds','H. Fernández, C. Tedeschi, T. Priol','IEEE eScience 2011, Stockholm'],
- [2011,'Decentralized Workflow Coordination through Molecular Composition','H. Fernández, C. Tedeschi, T. Priol','WESOA’11 at ICSOC 2011, Cyprus'],
- [2010,'Decentralized Approach for Execution of Composite Web Services using the Chemical Paradigm','H. Fernández, T. Priol, C. Tedeschi','IEEE ICWS 2010, Miami'],
- [2010,'SBPMN: An Easier Business Process Modeling Notation for Business Users','H. Fernández-Fernández, E. Palacios-González, V. García-Díaz, B. C. Pelayo G-Bustelo, J. M. Cueva Lovelle, O. Sanjuán Martínez','Computer Standards & Interfaces 32, 18–28'],
- [2010,'TALISMAN MDE: Mixing MDE principles','V. García-Díaz, H. Fernández-Fernández, E. Palacios-González, B. C. Pelayo G-Bustelo, O. Sanjuán Martínez, J. M. Cueva Lovelle','Journal of Systems and Software 83, 1179–1191'],
- [2009,'Intelligent Generation of Web Applications for eGovernment','E. Palacios-González, V. García-Díaz, B. C. Pelayo G-Bustelo, H. Fernández-Fernández, J. M. Cueva Lovelle','IC-AI 2009, 811–815'],
- [2009,'Towards Meta-model Interoperability of Models through Intelligent Transformations','J. Barranquero Tolosa, V. García-Díaz, O. Sanjuán Martínez, H. Fernández-Fernández, G. García Fernández','IWANN 2009, 315–322'],
- [2008,'Developing Business Applications with BPM and MDE','H. Fernández-Fernández, E. Palacios-González, V. García-Díaz, B. C. Pelayo G-Bustelo, J. M. Cueva Lovelle','International Journal of Interactive Multimedia and Artificial Intelligence'],
- [2008,'General purpose MDE tools','E. Palacios-González, H. Fernández-Fernández, V. García-Díaz, B. C. Pelayo G-Bustelo, J. M. Cueva Lovelle, O. Sanjuán Martínez','International Journal of Interactive Multimedia and Artificial Intelligence'],
- [2008,'Design of intelligent business applications based in BPM and MDE','H. Fernández-Fernández, E. Palacios-González, V. García-Díaz, B. C. Pelayo G-Bustelo, J. M. Cueva Lovelle','ICAI 2008, Las Vegas'],
- [2008,'A review of Intelligent Software Development Tools','E. Palacios-González, H. Fernández-Fernández, V. García-Díaz, B. C. Pelayo G-Bustelo, J. M. Cueva Lovelle','ICAI 2008, Las Vegas'],
- [2008,'Intelligent traceability system of Cabrales cheese using MDA Talisman','V. García-Díaz, H. Fernández-Fernández, E. Palacios-González, B. C. Pelayo G-Bustelo, J. M. Cueva Lovelle','ICAI 2008, Las Vegas']
+ [2012,'Simulating awareness in global software engineering: a comparative analysis of Scrum and Agile Service Networks','D. A. Tamburri, I. S. Razo-Zapata, H. Fernández, C. Tedeschi','ICSE 2012 (PESOS)'],
+ [2011,'Exécution décentralisée de workflow par composition moléculaire','H. Fernández','RenPar’20'],
+ [2011,'A Chemistry-Inspired Workflow Management System for Scientific Applications in Clouds','H. Fernández, C. Tedeschi, T. Priol','IEEE eScience 2011'],
+ [2011,'Decentralized Workflow Coordination through Molecular Composition','H. Fernández, C. Tedeschi, T. Priol','WESOA’11 at ICSOC 2011'],
+ [2010,'Decentralized Approach for Execution of Composite Web Services using the Chemical Paradigm','H. Fernández, T. Priol, C. Tedeschi','IEEE ICWS 2010'],
+ [2010,'SBPMN: An Easier Business Process Modeling Notation for Business Users','H. Fernández-Fernández, E. Palacios-González, V. García-Díaz, B. C. Pelayo G-Bustelo, J. M. Cueva Lovelle, O. Sanjuán Martínez','Computer Standards & Interfaces'],
+ [2010,'TALISMAN MDE: Mixing MDE principles','V. García-Díaz, H. Fernández-Fernández, E. Palacios-González, B. C. Pelayo G-Bustelo, O. Sanjuán Martínez, J. M. Cueva Lovelle','Journal of Systems and Software'],
+ [2009,'Intelligent Generation of Web Applications for eGovernment','E. Palacios-González, V. García-Díaz, B. C. Pelayo G-Bustelo, H. Fernández-Fernández, J. M. Cueva Lovelle','IC-AI 2009'],
+ [2009,'Towards Meta-model Interoperability of Models through Intelligent Transformations','J. Barranquero Tolosa, V. García-Díaz, O. Sanjuán Martínez, H. Fernández-Fernández, G. García Fernández','IWANN 2009'],
+ [2008,'Developing Business Applications with BPM and MDE','H. Fernández-Fernández, E. Palacios-González, V. García-Díaz, B. C. Pelayo G-Bustelo, J. M. Cueva Lovelle','IJIMAI'],
+ [2008,'General purpose MDE tools','E. Palacios-González, H. Fernández-Fernández, V. García-Díaz, B. C. Pelayo G-Bustelo, J. M. Cueva Lovelle, O. Sanjuán Martínez','IJIMAI'],
+ [2008,'Design of intelligent business applications based in BPM and MDE','H. Fernández-Fernández, E. Palacios-González, V. García-Díaz, B. C. Pelayo G-Bustelo, J. M. Cueva Lovelle','ICAI 2008'],
+ [2008,'A review of Intelligent Software Development Tools','E. Palacios-González, H. Fernández-Fernández, V. García-Díaz, B. C. Pelayo G-Bustelo, J. M. Cueva Lovelle','ICAI 2008'],
+ [2008,'Intelligent traceability system of Cabrales cheese using MDA Talisman','V. García-Díaz, H. Fernández-Fernández, E. Palacios-González, B. C. Pelayo G-Bustelo, J. M. Cueva Lovelle','ICAI 2008']
 ];
-const box=document.getElementById('pubs'),count=document.getElementById('count'),q=document.getElementById('q');
+const list=document.getElementById('pubs'),q=document.getElementById('q'),count=document.getElementById('count');
 const fold=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-const renderPubs=()=>{
+const render=()=>{
  const term=fold(q.value.trim());
  const hit=pubs.filter(p=>!term||fold(p.join(' ')).includes(term));
- const years=[...new Set(hit.map(p=>p[0]))];
- box.innerHTML=hit.length?years.map(y=>`<div class="pubyear"><h3>${y}</h3><ol>${hit.filter(p=>p[0]===y).map(p=>`<li><span class="t">${esc(p[1])}.</span> ${esc(p[2])}. <span class="v">${esc(p[3])}</span>.</li>`).join('')}</ol></div>`).join(''):`<p class="empty">No publications match “${esc(q.value)}”. Try a venue like ICWS or a co-author's surname.</p>`;
- count.textContent=term?`${hit.length} of ${pubs.length}`:`${pubs.length} papers`;
+ list.innerHTML=hit.length?hit.map(p=>`<li><b>${esc(p[1])}</b><small>${esc(p[2])}</small><small><i>${esc(p[3])}</i> · ${p[0]}</small></li>`).join(''):`<li>No publications match “${esc(q.value)}”. Try a venue like ICWS or a co-author's surname.</li>`;
+ count.textContent=term?`${hit.length} of ${pubs.length}`:`${pubs.length} papers, 2008 — 2014`;
 };
-q.addEventListener('input',renderPubs);
-renderPubs();
+q.addEventListener('input',render);
+render();
 document.getElementById('yr').textContent=new Date().getFullYear();
 }
 </script>
